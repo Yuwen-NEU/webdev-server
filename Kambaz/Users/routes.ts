@@ -1,4 +1,10 @@
 import UsersDao from "./dao";
+import {
+  currentUserOf,
+  isEditor,
+  requireEditor,
+  requireSignedIn,
+} from "../auth";
 
 export default function UserRoutes(app) {
   const dao = UsersDao();
@@ -8,7 +14,9 @@ export default function UserRoutes(app) {
       res.status(400).json({ message: "Username already taken" });
       return;
     }
-    const created = await dao.createUser(req.body);
+    // Signup offers Student or Faculty only; anything else becomes Student.
+    const role = req.body.role === "FACULTY" ? "FACULTY" : "STUDENT";
+    const created = await dao.createUser({ ...req.body, role });
     // Re-read so the session copy omits the password (select: false).
     const currentUser = await dao.findUserById(created._id);
     req.session["currentUser"] = currentUser;
@@ -60,7 +68,16 @@ export default function UserRoutes(app) {
   };
   const updateUser = async (req, res) => {
     const { userId } = req.params;
-    const userUpdates = req.body;
+    const me = currentUserOf(req);
+    const userUpdates = { ...req.body };
+    // Students may edit only their own profile, and never their own role.
+    if (!isEditor(me)) {
+      if (me._id !== userId) {
+        res.sendStatus(403);
+        return;
+      }
+      delete userUpdates.role;
+    }
     await dao.updateUser(userId, userUpdates);
     const updated = await dao.findUserById(userId);
     // Keep the session in sync when users edit their own document.
@@ -80,8 +97,8 @@ export default function UserRoutes(app) {
   app.post("/api/users/signout", signout);
   app.get("/api/users/profile", profile);
   app.get("/api/users", findAllUsers);
-  app.post("/api/users", createUser);
+  app.post("/api/users", requireEditor, createUser);
   app.get("/api/users/:userId", findUserById);
-  app.put("/api/users/:userId", updateUser);
-  app.delete("/api/users/:userId", deleteUser);
+  app.put("/api/users/:userId", requireSignedIn, updateUser);
+  app.delete("/api/users/:userId", requireEditor, deleteUser);
 }

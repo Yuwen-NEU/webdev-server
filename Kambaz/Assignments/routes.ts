@@ -1,4 +1,5 @@
 import AssignmentsDao from "./dao";
+import { requireEditor } from "../auth";
 
 export default function AssignmentRoutes(app) {
   const dao = AssignmentsDao();
@@ -25,7 +26,11 @@ export default function AssignmentRoutes(app) {
     res.send(status);
   };
   app.get("/api/courses/:courseId/assignments", findAssignmentsForCourse);
-  app.post("/api/courses/:courseId/assignments", createAssignmentForCourse);
-  app.put("/api/assignments/:assignmentId", updateAssignment);
-  app.delete("/api/assignments/:assignmentId", deleteAssignment);
+  app.post(
+    "/api/courses/:courseId/assignments",
+    requireEditor,
+    createAssignmentForCourse,
+  );
+  app.put("/api/assignments/:assignmentId", requireEditor, updateAssignment);
+  app.delete("/api/assignments/:assignmentId", requireEditor, deleteAssignment);
 }

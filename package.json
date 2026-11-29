@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "nodemon --exec tsx index.ts",
-    "start": "tsx index.ts"
+    "start": "tsx index.ts",
+    "seed": "tsx seed.ts"
   },
   "repository": {
     "type": "git",

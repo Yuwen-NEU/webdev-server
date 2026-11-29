@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "QZ101",
+    "course": "RS102",
+    "title": "Q1 - Lift and Drag",
+    "description": "<p>A short check on the forces acting on an aircraft. You may take this quiz <strong>three times</strong>; your last attempt counts.</p>",
+    "quizType": "GRADED_QUIZ",
+    "points": 10,
+    "assignmentGroup": "QUIZZES",
+    "shuffleAnswers": true,
+    "hasTimeLimit": true,
+    "timeLimit": 20,
+    "multipleAttempts": true,
+    "howManyAttempts": 3,
+    "showCorrectAnswers": "IMMEDIATELY",
+    "accessCode": "",
+    "oneQuestionAtATime": true,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "dueDate": "2026-12-20T04:59:00.000Z",
+    "availableDate": "2026-11-01T04:00:00.000Z",
+    "untilDate": "",
+    "published": true,
+    "questions": [
+      {
+        "_id": "QZ101-1",
+        "type": "MULTIPLE_CHOICE",
+        "title": "Four forces",
+        "points": 4,
+        "question": "<p>Which force acts <em>opposite</em> to the direction of motion of an aircraft?</p>",
+        "choices": [
+          { "_id": "QZ101-1a", "text": "Lift", "correct": false },
+          { "_id": "QZ101-1b", "text": "Drag", "correct": true },
+          { "_id": "QZ101-1c", "text": "Thrust", "correct": false },
+          { "_id": "QZ101-1d", "text": "Weight", "correct": false }
+        ],
+        "correctBoolean": true,
+        "answers": []
+      },
+      {
+        "_id": "QZ101-2",
+        "type": "TRUE_FALSE",
+        "title": "Bernoulli",
+        "points": 3,
+        "question": "<p>Faster-moving air over a wing has lower pressure than the slower air beneath it.</p>",
+        "choices": [],
+        "correctBoolean": true,
+        "answers": []
+      },
+      {
+        "_id": "QZ101-3",
+        "type": "FILL_IN_BLANK",
+        "title": "Angle of attack",
+        "points": 3,
+        "question": "<p>When the angle of attack becomes too large, airflow separates from the wing and the wing ______.</p>",
+        "choices": [],
+        "correctBoolean": true,
+        "answers": ["stalls", "stall"]
+      }
+    ]
+  }
+]
