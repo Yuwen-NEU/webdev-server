@@ -1,29 +1,43 @@
+import model from "./model";
 import { v4 as uuidv4 } from "uuid";
 
-export default function UsersDao(db) {
-  const findAllUsers = () => db.users;
-  const findUserById = (userId) => db.users.find((user) => user._id === userId);
+export default function UsersDao() {
+  const findAllUsers = () => model.find();
+  const findUserById = (userId) => model.findById(userId);
   const findUserByUsername = (username) =>
-    db.users.find((user) => user.username === username);
+    model.findOne({ username: username });
   const findUserByCredentials = (username, password) =>
-    db.users.find(
-      (user) => user.username === username && user.password === password,
-    );
-  const createUser = (user) => {
-    const newUser = { ...user, _id: uuidv4() };
-    db.users = [...db.users, newUser];
-    return newUser;
+    model.findOne({ username, password });
+  const findUsersByRole = (role) => model.find({ role });
+  const findUsersByPartialName = (partialName) => {
+    const regex = new RegExp(partialName, "i");
+    return model.find({
+      $or: [
+        { firstName: { $regex: regex } },
+        { lastName: { $regex: regex } },
+      ],
+    });
   };
-  const updateUser = (userId, user) =>
-    (db.users = db.users.map((u) => (u._id === userId ? { ...u, ...user } : u)));
-  const deleteUser = (userId) =>
-    (db.users = db.users.filter((u) => u._id !== userId));
+  const updateUser = (userId, user) => {
+    // _id is immutable; __v is Mongoose bookkeeping the client may echo back.
+    const { _id, __v, ...updates } = user;
+    return model.updateOne({ _id: userId }, { $set: updates });
+  };
+  const deleteUser = (userId) => model.findByIdAndDelete(userId);
+  const createUser = (user) => {
+    // Drop any leftover _id (empty string, copied id) before assigning a new one.
+    const { _id, ...rest } = user;
+    const newUser = { ...rest, _id: uuidv4() };
+    return model.create(newUser);
+  };
   return {
+    createUser,
     findAllUsers,
     findUserById,
     findUserByUsername,
     findUserByCredentials,
-    createUser,
+    findUsersByRole,
+    findUsersByPartialName,
     updateUser,
     deleteUser,
   };
