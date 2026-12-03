@@ -1,5 +1,6 @@
 import QuizzesDao from "./dao";
 import AttemptsDao from "../Attempts/dao";
+import CoursesDao from "../Courses/dao";
 import {
   currentUserOf,
   isEditor,
@@ -17,6 +18,7 @@ import {
 export default function QuizRoutes(app) {
   const dao = QuizzesDao();
   const attemptsDao = AttemptsDao();
+  const coursesDao = CoursesDao();
 
   // Faculty get every quiz with answers; students get published quizzes,
   // without answers, plus their own attempt count and last score.
@@ -161,7 +163,31 @@ export default function QuizRoutes(app) {
     });
   };
 
+  // Copies a quiz (settings + questions, no attempts) into another course,
+  // unpublished. Copying into the same course appends " (Copy)" to the title.
+  const copyQuiz = async (req, res) => {
+    const quiz = await dao.findQuizById(req.params.qid);
+    if (!quiz) {
+      res.sendStatus(404);
+      return;
+    }
+    const courseId = req.body?.courseId;
+    if (!courseId || !(await coursesDao.findCourseById(courseId))) {
+      res.status(400).json({ message: "Choose a course to copy the quiz to." });
+      return;
+    }
+    const { _id, __v, ...rest } = quiz;
+    const copy = await dao.createQuiz({
+      ...rest,
+      course: courseId,
+      title: courseId === quiz.course ? `${quiz.title} (Copy)` : quiz.title,
+      published: false,
+    });
+    res.json(copy);
+  };
+
   app.get("/api/courses/:cid/quizzes", requireSignedIn, findQuizzesForCourse);
+  app.post("/api/quizzes/:qid/copy", requireEditor, copyQuiz);
   app.post("/api/courses/:cid/quizzes", requireEditor, createQuizForCourse);
   app.get("/api/quizzes/:qid", requireSignedIn, findQuizById);
   app.put("/api/quizzes/:qid", requireEditor, updateQuiz);

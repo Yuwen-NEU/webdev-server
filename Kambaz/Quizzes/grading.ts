@@ -45,10 +45,12 @@ export function gradeQuiz(quiz, answers = {}) {
   };
 }
 
-// "NOT_YET" before availableDate, "CLOSED" after untilDate, else "AVAILABLE".
+// "NOT_YET" before availableDate, "CLOSED" after dueDate (or untilDate,
+// if earlier), else "AVAILABLE".
 export function availability(quiz, now = new Date()) {
   if (quiz.availableDate && now < new Date(quiz.availableDate))
     return "NOT_YET";
+  if (quiz.dueDate && now > new Date(quiz.dueDate)) return "CLOSED";
   if (quiz.untilDate && now > new Date(quiz.untilDate)) return "CLOSED";
   return "AVAILABLE";
 }
