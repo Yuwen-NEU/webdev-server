@@ -1,7 +1,7 @@
 # webdev-server
 
 Node.js / Express HTTP API for Kambaz (CS 5610, Fall 2026), including the
-**Kambaz Quizzes** final project by Yuwen Huang (section CS 5610-09).
+**Kambaz Quizzes** final project by Yuwen Huang (section CS5610-09).
 
 - Client repository: https://github.com/Yuwen-NEU/webdev-client (branch
   `project`); its `DESIGN.md` describes the architecture and has a user guide.
