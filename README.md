@@ -69,6 +69,7 @@ students get 403. Sign-up accepts only the Student and Faculty roles.
 | `GET /api/quizzes/:qid` | signed in | one quiz (answers and access code removed for students) |
 | `PUT /api/quizzes/:qid` | faculty | update fields, publish / unpublish, save questions (points are recomputed) |
 | `DELETE /api/quizzes/:qid` | faculty | delete the quiz and its attempts |
+| `POST /api/quizzes/:qid/copy` | faculty | copy the quiz (settings and questions, no attempts) into the course in `courseId`, unpublished |
 | `POST /api/quizzes/:qid/start` | signed in | check availability, attempts left, and access code before a student starts |
 | `POST /api/quizzes/:qid/attempts` | signed in | grade answers; saved for students, not saved for faculty previews |
 | `GET /api/quizzes/:qid/attempts/latest` | signed in | the student's last attempt, with correct answers when the quiz allows it |
